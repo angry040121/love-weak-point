@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你的恋爱隐藏短板</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#eef4f1; --paper:#f7fbf9; --card:#ffffff;
+  --ink:#2a3330; --soft:#5a6863; --faint:#97a6a0;
+  --teal:#7fb3a6; --teal-deep:#4f8a7c; --teal-soft:#e2f0ec;
+  --sand:#c2a878; --sand-soft:#f3ecdc;
+  --line:#dfeae6; --radius:24px; --shadow:0 12px 34px rgba(70,110,100,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1100px 680px at 85% -10%, rgba(194,168,120,.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(127,179,166,.16), transparent 55%),
+    var(--bg);
+  color:var(--ink); min-height:100vh; line-height:1.6;
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+.view{display:none;animation:fadeIn .45s ease both;}
+.view.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+#home{min-height:100vh;padding:40px 0;}
+#home.active{display:flex;flex-direction:column;justify-content:center;}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:42px 30px 34px;position:relative;overflow:hidden;}
+.hero .blob{position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(10px);opacity:.5;}
+.hero .blob.b1{background:var(--teal-soft);top:-60px;right:-50px;}
+.hero .blob.b2{background:var(--sand-soft);bottom:-70px;left:-60px;}
+.hero .inner{position:relative;}
+.hero .kicker{letter-spacing:.3em;font-size:12px;color:var(--sand);margin-bottom:18px;}
+.hero h1{font-weight:900;font-size:30px;line-height:1.4;margin-bottom:16px;}
+.hero h1 .hl{color:var(--teal-deep);}
+.hero p.desc{color:var(--soft);font-size:15px;margin-bottom:26px;}
+.tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;}
+.tag{font-size:13px;color:var(--teal-deep);background:var(--teal-soft);border-radius:999px;padding:6px 14px;}
+.meta-row{display:flex;gap:18px;padding:16px 0 26px;border-top:1px dashed var(--line);}
+.meta-row .m{flex:1;text-align:center;}
+.meta-row .m b{display:block;font-size:22px;color:var(--teal-deep);}
+.meta-row .m span{font-size:12px;color:var(--faint);}
+.btn{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.14em;color:#fff;background:linear-gradient(135deg,var(--teal),var(--teal-deep));padding:17px 20px;border-radius:18px;box-shadow:0 12px 24px rgba(79,138,124,.3);transition:transform .18s ease,box-shadow .18s ease;}
+.btn:active{transform:translateY(2px);}
+.btn.ghost{background:transparent;color:var(--teal-deep);border:1.5px solid var(--teal);box-shadow:none;margin-top:14px;}
+.disclaimer{margin-top:22px;text-align:center;font-size:12px;color:var(--faint);}
+
+#quiz{padding:28px 0 40px;}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.quiz-head .step{font-size:14px;color:var(--soft);white-space:nowrap;font-weight:500;}
+.progress{flex:1;height:9px;background:#e2ece8;border-radius:999px;overflow:hidden;}
+.progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sand),var(--teal));transition:width .4s ease;}
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 24px 24px;margin-top:10px;}
+.q-index{font-size:12px;letter-spacing:.25em;color:var(--sand);margin-bottom:12px;}
+.q-title{font-size:21px;font-weight:700;line-height:1.55;margin-bottom:24px;}
+.opts{display:flex;flex-direction:column;gap:14px;}
+.opt{display:flex;gap:14px;align-items:flex-start;cursor:pointer;border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--paper);transition:all .18s ease;}
+.opt:hover{border-color:var(--teal);}
+.opt .badge{flex:0 0 30px;height:30px;border-radius:10px;background:#e8f0ed;color:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+.opt .txt{font-size:15.5px;color:var(--ink);}
+.opt.selected{border-color:var(--teal);background:var(--teal-soft);}
+.opt.selected .badge{background:var(--teal);color:#fff;}
+.quiz-foot{display:flex;gap:12px;margin-top:22px;}
+.quiz-foot .btn{flex:1;}
+.btn-back{flex:0 0 48px;border:1.5px solid var(--line);background:var(--card);border-radius:18px;color:var(--soft);font-size:18px;cursor:pointer;}
+.q-card.enter{animation:qIn .38s ease both;}
+@keyframes qIn{from{opacity:0;transform:translateX(26px);}to{opacity:1;transform:translateX(0);}}
+
+#result{padding:30px 0 50px;}
+.result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;}
+.result-banner{padding:40px 26px 30px;text-align:center;color:#fff;}
+.result-banner .r-kicker{letter-spacing:.28em;font-size:12px;opacity:.9;margin-bottom:14px;}
+.result-banner .r-avatar{width:84px;height:84px;margin:0 auto 16px;border-radius:28px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;}
+.result-banner .r-name{font-size:28px;font-weight:900;letter-spacing:.06em;}
+.result-banner .r-cat{margin-top:8px;font-size:14px;opacity:.92;}
+.r-quote{margin:0 26px;padding:22px 20px;background:var(--sand-soft);border-left:3px solid var(--sand);border-radius:0 16px 16px 0;font-size:17px;font-weight:500;color:var(--ink);margin-top:24px;}
+.r-body{padding:26px 26px 10px;}
+.r-block{margin-bottom:24px;}
+.r-block h3{font-size:16px;color:var(--teal-deep);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.r-block h3::before{content:"";width:8px;height:8px;background:var(--sand);border-radius:3px;transform:rotate(45deg);}
+.r-block p{font-size:15px;color:var(--soft);}
+.trait-list{display:flex;flex-wrap:wrap;gap:10px;}
+.trait-list span{background:var(--teal-soft);color:var(--teal-deep);border-radius:999px;padding:7px 14px;font-size:13.5px;}
+.egg{background:var(--paper);border:1px dashed var(--sand);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--sand);}
+.bars{display:flex;flex-direction:column;gap:12px;}
+.bar-row{display:flex;align-items:center;gap:12px;}
+.bar-row .bl{flex:0 0 70px;font-size:13px;color:var(--soft);}
+.bar-row .bt{flex:1;height:9px;background:#e5ece9;border-radius:999px;overflow:hidden;}
+.bar-row .bt i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sand),var(--teal));}
+.bar-row .bv{flex:0 0 30px;text-align:right;font-size:12px;color:var(--faint);}
+.r-note{font-size:12px;color:var(--faint);margin-top:8px;}
+.result-actions{padding:0 26px 30px;}
+.share-tip{text-align:center;font-size:12px;color:var(--faint);margin:18px 0 0;}
+
+@media (max-width:480px){
+  .hero{padding:32px 22px 26px;}
+  .hero h1{font-size:25px;}
+  .q-card{padding:24px 18px 18px;}
+  .q-title{font-size:19px;}
+  .result-banner .r-name{font-size:24px;}
+  .r-body{padding:22px 20px 8px;}
+  .result-actions{padding:0 20px 26px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home" class="view active">
+    <div class="hero">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="inner">
+        <div class="kicker">关 系 盲 区 温 和 自 察</div>
+        <h1>你的<span class="hl">恋爱隐藏短板</span></h1>
+        <p class="desc">不贴负面标签，从下意识反应、沟通习惯、情绪依赖和相处边界切入，看看亲密关系里容易被自己忽略的盲区，以及可以怎么调整。</p>
+        <div class="tag-row">
+          <span class="tag">回避沟通</span><span class="tag">过度依赖</span><span class="tag">过度防备</span>
+          <span class="tag">敏感较真</span><span class="tag">节奏急躁</span><span class="tag">自我中心</span><span class="tag">被动隐忍</span>
+        </div>
+        <div class="meta-row">
+          <div class="m"><b>40</b><span>道情境选择题</span></div>
+          <div class="m"><b>7</b><span>类关系盲区</span></div>
+          <div class="m"><b>3</b><span>分钟左右</span></div>
+        </div>
+        <button type="button" class="btn" onclick="startQuiz()">开 始 测 试</button>
+        <p class="disclaimer">本测试仅供趣味自我觉察，不构成心理诊断或专业情感咨询建议。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="view">
+    <div class="quiz-head">
+      <span class="step" id="stepText">1 / 40</span>
+      <div class="progress"><i id="barFill"></i></div>
+    </div>
+    <div class="q-card" id="qCard">
+      <div class="q-index" id="qIndex">第 1 题</div>
+      <div class="q-title" id="qTitle"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="quiz-foot">
+      <button type="button" class="btn-back" id="btnBack" onclick="prevQ()">←</button>
+      <button type="button" class="btn" id="btnNext" onclick="nextQ()">下一题</button>
+    </div>
+  </section>
+
+  <section id="result" class="view">
+    <div class="result-card" id="resultCard"></div>
+    <div class="result-actions">
+      <button type="button" class="btn ghost" onclick="restart()">再 测 一 次</button>
+      <p class="share-tip">截图保存本页，看看你的关系盲区和调整方向。</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const DIMS = {
+  avoid:  {label:"回避沟通"},
+  cling:  {label:"过度依赖"},
+  guard:  {label:"过度防备"},
+  critical:{label:"敏感较真"},
+  rush:   {label:"节奏急躁"},
+  self:   {label:"自我中心"},
+  passive:{label:"被动隐忍"}
+};
+
+const QUESTIONS = [
+  {q:"心里有不满，你通常第一反应是？", options:[
+    {t:"先憋着、等对方自己察觉", d:"avoid"},
+    {t:"立刻想确认对方还在不在意我", d:"cling"},
+    {t:"先观望、不轻易摊开真心", d:"guard"},
+    {t:"反复琢磨对方哪里做得不对", d:"critical"}
+  ]},
+  {q:"对方没及时回消息，你会？", options:[
+    {t:"希望马上得到回应、忍不住追发", d:"rush"},
+    {t:"习惯先照顾自己情绪、忽略对方感受", d:"self"},
+    {t:"委屈自己等、不敢催问", d:"passive"},
+    {t:"选择不说、自己生闷气", d:"avoid"}
+  ]},
+  {q:"闹矛盾时，你更倾向？", options:[
+    {t:"黏着对方、非要当下说清楚", d:"cling"},
+    {t:"收起真心、先保护自己", d:"guard"},
+    {t:"翻来覆去计较谁对谁错", d:"critical"},
+    {t:"着急推进、想立刻和好翻篇", d:"rush"}
+  ]},
+  {q:"进入一段关系后，你容易？", options:[
+    {t:"以自己的习惯和需要为先", d:"self"},
+    {t:"压下需求、迎合对方", d:"passive"},
+    {t:"有事不说、靠冷处理过去", d:"avoid"},
+    {t:"越陷越深、把对方当成重心", d:"cling"}
+  ]},
+  {q:"受了委屈，你习惯？", options:[
+    {t:"试探观察、不敢全信对方", d:"guard"},
+    {t:"敏感多想、记住每个细节", d:"critical"},
+    {t:"催促进度、希望关系尽快定型", d:"rush"},
+    {t:"觉得被理解才肯表露需求", d:"self"}
+  ]},
+  {q:"你对另一半的信任建立得？", options:[
+    {t:"习惯忍气吞声、不表达不满", d:"passive"},
+    {t:"回避深谈、怕把话说重", d:"avoid"},
+    {t:"离不开对方的消息和陪伴", d:"cling"},
+    {t:"不容易放下戒备、反复考验", d:"guard"}
+  ]},
+  {q:"对方和异性走得近，你？", options:[
+    {t:"容易多想、忍不住翻旧账", d:"critical"},
+    {t:"希望立刻给关系一个明确说法", d:"rush"},
+    {t:"先顾自己感受、没顾及对方处境", d:"self"},
+    {t:"忍着不问、心里一直膈应", d:"passive"}
+  ]},
+  {q:"你心里的需求通常怎么表达？", options:[
+    {t:"憋着等对方猜、猜错就失望", d:"avoid"},
+    {t:"需要对方时刻关注和回应", d:"cling"},
+    {t:"藏着掖着、不轻易暴露软肋", d:"guard"},
+    {t:"带着情绪细数对方哪里不好", d:"critical"}
+  ]},
+  {q:"吵架时你最容易说什么？", options:[
+    {t:"逼对方立刻表态、给个说法", d:"rush"},
+    {t:"只站在自己角度讲道理", d:"self"},
+    {t:"算了算了、把委屈咽回去", d:"passive"},
+    {t:"不想聊了、先躲开再说", d:"avoid"}
+  ]},
+  {q:"你在关系里投入的速度？", options:[
+    {t:"依赖感来得快、黏得紧", d:"cling"},
+    {t:"防备心重、慢慢才肯信", d:"guard"},
+    {t:"敏感细腻、容易被细节伤到", d:"critical"},
+    {t:"节奏很急、想尽快确定下来", d:"rush"}
+  ]},
+  {q:"对方忽略了你的感受，你？", options:[
+    {t:"习惯被照顾、觉得理所当然", d:"self"},
+    {t:"不说出口、默默扣分", d:"passive"},
+    {t:"回避沟通、不想正面冲突", d:"avoid"},
+    {t:"患得患失、反复确认被爱", d:"cling"}
+  ]},
+  {q:"你习惯把生活重心放在？", options:[
+    {t:"保留退路、不敢全心投入", d:"guard"},
+    {t:"计较得失、容易心里不平衡", d:"critical"},
+    {t:"赶进度、希望关系快速升温", d:"rush"},
+    {t:"自己的节奏、较少顾及对方", d:"self"}
+  ]},
+  {q:"有误会时，你倾向？", options:[
+    {t:"委屈自己解释、生怕得罪人", d:"passive"},
+    {t:"绕开话题、不把误会说破", d:"avoid"},
+    {t:"需要对方主动来哄和证明", d:"cling"},
+    {t:"先留一手、不完全相信解释", d:"guard"}
+  ]},
+  {q:"你对伴侣的期待更接近？", options:[
+    {t:"记仇较真、小事也要掰扯", d:"critical"},
+    {t:"马上达到自己想要的状态", d:"rush"},
+    {t:"优先顺着自己的意思来", d:"self"},
+    {t:"默默迁就、不提自己的要求", d:"passive"}
+  ]},
+  {q:"情绪不好时，你会？", options:[
+    {t:"关掉对话、谁也不想理", d:"avoid"},
+    {t:"找对方要安慰、离不开陪伴", d:"cling"},
+    {t:"压着情绪、表面装作没事", d:"guard"},
+    {t:"情绪敏感、一点就被戳中", d:"critical"}
+  ]},
+  {q:"你容易反复确认什么？", options:[
+    {t:"对方是不是还想继续、要不要抓紧", d:"rush"},
+    {t:"自己的需求有没有被满足", d:"self"},
+    {t:"忍到忍不住才爆发、平时不吭声", d:"passive"},
+    {t:"对方是不是真心、有没有隐瞒", d:"avoid"}
+  ]},
+  {q:"对方犯了小错，你？", options:[
+    {t:"黏着对方、要求加倍弥补", d:"cling"},
+    {t:"心里设防、下次会留个心眼", d:"guard"},
+    {t:"记在心里、以后翻出来说", d:"critical"},
+    {t:"希望马上翻篇、别拖着", d:"rush"}
+  ]},
+  {q:"你在感情里最难开口的是？", options:[
+    {t:"承认自己也有需要和情绪", d:"self"},
+    {t:"说出委屈、直接提要求", d:"passive"},
+    {t:"把不满和矛盾摆到台面上", d:"avoid"},
+    {t:"示弱表达依赖、怕被看穿", d:"cling"}
+  ]},
+  {q:"关系遇到问题，你第一反应是？", options:[
+    {t:"先保护自己、不先投入", d:"guard"},
+    {t:"挑出对方做得不好的地方", d:"critical"},
+    {t:"急于解决、接受不了拖太久", d:"rush"},
+    {t:"强调自己的立场和感受", d:"self"}
+  ]},
+  {q:"你对另一半情绪的关注度？", options:[
+    {t:"习惯自己扛、不太敢麻烦对方", d:"passive"},
+    {t:"回避深聊、避免情绪对峙", d:"avoid"},
+    {t:"需要对方不断安抚自己", d:"cling"},
+    {t:"保持警惕、不轻信甜言蜜语", d:"guard"}
+  ]},
+  {q:"你习惯为对方妥协吗？", options:[
+    {t:"容易揪着细节不放、耿耿于怀", d:"critical"},
+    {t:"希望关系按自己的时间表推进", d:"rush"},
+    {t:"更在意自己舒不舒服", d:"self"},
+    {t:"常常让步、把对方放在前面", d:"passive"}
+  ]},
+  {q:"你表达不满的方式更像？", options:[
+    {t:"不回应、用沉默代替沟通", d:"avoid"},
+    {t:"粘着索要更多安全感", d:"cling"},
+    {t:"阴阳怪气、不把话说透", d:"guard"},
+    {t:"列条条框框、逐条指责", d:"critical"}
+  ]},
+  {q:"你对感情节奏的把控？", options:[
+    {t:"喜欢节奏快、尽快确定关系", d:"rush"},
+    {t:"以自己的步调为中心", d:"self"},
+    {t:"随对方安排、不敢提节奏要求", d:"passive"},
+    {t:"回避推进、迟迟不表态", d:"avoid"}
+  ]},
+  {q:"你在关系里最容易忽略？", options:[
+    {t:"自己也需要被建立信任的过程", d:"guard"},
+    {t:"对方的敏感和情绪负担", d:"critical"},
+    {t:"关系需要慢慢磨合的空间", d:"rush"},
+    {t:"对方同样有被照顾的需要", d:"self"}
+  ]},
+  {q:"对方需要一点空间时，你？", options:[
+    {t:"憋住不打扰、事后默默委屈", d:"passive"},
+    {t:"躲开不谈、怕引发冲突", d:"avoid"},
+    {t:"受不了距离、立刻黏回去", d:"cling"},
+    {t:"借机后撤、保护自己不受伤", d:"guard"}
+  ]},
+  {q:"你心里的小情绪通常？", options:[
+    {t:"容易放大细节、越想越难受", d:"critical"},
+    {t:"急着要人哄、拖不过夜", d:"rush"},
+    {t:"觉得自己的感受最重要", d:"self"},
+    {t:"藏起来、尽量不添麻烦", d:"passive"}
+  ]},
+  {q:"你判断对方爱不爱你的依据？", options:[
+    {t:"回避沟通时有没有找我、说开", d:"avoid"},
+    {t:"陪伴够不够、有没有随时在", d:"cling"},
+    {t:"言行是否经得起试探", d:"guard"},
+    {t:"有没有记住并满足我的要求", d:"critical"}
+  ]},
+  {q:"你容易在关系里计较什么？", options:[
+    {t:"谁推进关系更快、谁更主动", d:"rush"},
+    {t:"谁付出得多、谁占上风", d:"self"},
+    {t:"谁让步更多、谁受了委屈", d:"passive"},
+    {t:"谁先低头、谁冷着谁", d:"avoid"}
+  ]},
+  {q:"面对可能的分手风险，你？", options:[
+    {t:"抓紧对方、怕被丢下", d:"cling"},
+    {t:"先抽身、不让自己太投入", d:"guard"},
+    {t:"反复回想争执细节、难以释怀", d:"critical"},
+    {t:"催着要一个明确结果", d:"rush"}
+  ]},
+  {q:"你习惯照顾谁的情绪？", options:[
+    {t:"优先照顾自己、少顾及对方", d:"self"},
+    {t:"一味迁就、把自己放最后", d:"passive"},
+    {t:"躲开情绪话题、假装不存在", d:"avoid"},
+    {t:"需要对方持续关注自己心情", d:"cling"}
+  ]},
+  {q:"你对承诺的态度？", options:[
+    {t:"不轻易信、要反复验证", d:"guard"},
+    {t:"容易揪着承诺没兑现的地方", d:"critical"},
+    {t:"希望尽快听到承诺和未来", d:"rush"},
+    {t:"不好意思提、默认对方会懂", d:"passive"}
+  ]},
+  {q:"对方做得不够好，你？", options:[
+    {t:"选择沉默、不正面指出", d:"avoid"},
+    {t:"情绪依赖、觉得被亏欠", d:"cling"},
+    {t:"暗中扣分、不再完全信任", d:"guard"},
+    {t:"敏感吐槽、觉得被怠慢", d:"critical"}
+  ]},
+  {q:"你在亲密关系里的安全感？", options:[
+    {t:"希望关系马上稳定下来", d:"rush"},
+    {t:"安全感主要来自自己舒服", d:"self"},
+    {t:"习惯委屈求全、换取安稳", d:"passive"},
+    {t:"靠回避问题维持表面和平", d:"avoid"}
+  ]},
+  {q:"你容易把哪件事放大？", options:[
+    {t:"对方没陪在身边的距离感", d:"cling"},
+    {t:"对方言行里的可疑之处", d:"guard"},
+    {t:"一句不好听的话、反复琢磨", d:"critical"},
+    {t:"进度慢、迟迟没结果的焦虑", d:"rush"}
+  ]},
+  {q:"你表达爱意时会附带条件吗？", options:[
+    {t:"更看重自己有没有被满足", d:"self"},
+    {t:"先付出、再默默期待回报", d:"passive"},
+    {t:"不说清楚、等对方主动领会", d:"avoid"},
+    {t:"需要对方用同样的热情回应", d:"cling"}
+  ]},
+  {q:"关系里你最常有的念头是？", options:[
+    {t:"先防备好、别被伤到", d:"guard"},
+    {t:"是不是哪里又没做好、想翻账", d:"critical"},
+    {t:"怎么还没进展、着急定下来", d:"rush"},
+    {t:"我的感受有没有被顾及", d:"self"}
+  ]},
+  {q:"你面对分歧的本能是？", options:[
+    {t:"忍一忍算了、不想闹僵", d:"passive"},
+    {t:"绕开分歧、避免摊牌", d:"avoid"},
+    {t:"想要对方立刻站到自己这边", d:"cling"},
+    {t:"带着戒心听对方解释", d:"guard"}
+  ]},
+  {q:"你对自己在感情里的评价？", options:[
+    {t:"容易想太多、心思很重", d:"critical"},
+    {t:"容易着急、耐不住等待", d:"rush"},
+    {t:"有时只顾自己、忽略对方", d:"self"},
+    {t:"太过忍让、很少为自己发声", d:"passive"}
+  ]},
+  {q:"你容易给对方带来什么压力？", options:[
+    {t:"冷处理、有话不说", d:"avoid"},
+    {t:"过度黏连、需要时刻回应", d:"cling"},
+    {t:"试探防备、难以被打动", d:"guard"},
+    {t:"计较较真、相处紧绷", d:"critical"}
+  ]},
+  {q:"剥去表面，你在关系里最需要补的一课？", options:[
+    {t:"放慢节奏、给彼此磨合空间", d:"rush"},
+    {t:"换位思考、也顾及对方需要", d:"self"},
+    {t:"勇敢表达需求、不再一味隐忍", d:"passive"},
+    {t:"主动沟通、把话说开不回避", d:"avoid"}
+  ]}
+];
+
+const PERSONAS = {
+  avoid:{
+    name:"回避沟通型", title:"把话藏在心里的人", avatar:"避",
+    traits:["有事憋着","回避冲突","冷处理","不爱摊牌"],
+    reason:"你遇到不满或矛盾时，习惯先沉默、等对方自己察觉，怕把话说重，也回避正面冲突。问题常常被压在心里，时间久了容易变成积怨和误会。",
+    scenes:["有不满却不开口的关系","需要坦诚对话的矛盾","怕冲突而冷处理的处境","靠猜心维持的相处"],
+    careers:["练习直接表达","沟通坦诚类提升","需求明确化训练"],
+    hidden:"你的另一面优势是「情绪克制」——你不爱争吵、顾全大局，只要把这份克制换成温和而明确的表达，就会是很成熟的相处方式。",
+    egg:"彩蛋：你憋着没说的话，对方多半真的没猜到。",
+    quote:"“心里有话不说，委屈的最后是自己。”",
+    banner:"linear-gradient(160deg,#7fa6a0,#4f7a74)"
+  },
+  cling:{
+    name:"过度依赖型", title:"把对方当重心的人", avatar:"黏",
+    traits:["黏人缺安","需要陪伴","患得患失","索要回应"],
+    reason:"你在关系里容易把对方当成生活重心，需要时刻陪伴和回应，分开久了就患得患失。过度依赖会让双方都有压力，也容易慢慢失去自己的生活节奏。",
+    scenes:["离不开消息和陪伴的相处","把情绪寄托在对方身上的关系","需要时刻确认被爱的处境","距离一远就不安的阶段"],
+    careers:["建立独立生活","安全感自我供给","社交圈拓展"],
+    hidden:"你的另一面优势是「投入与忠诚」——你爱得深、愿意付出，只要把重心分一部分给自己，这份深情就不会变成对方的负担。",
+    egg:"彩蛋：你追发的每一条消息，背后都是一句“你在不在意我”。",
+    quote:"“爱别人之前，先把自己的生活填满。”",
+    banner:"linear-gradient(160deg,#c98fb0,#8a6286)"
+  },
+  guard:{
+    name:"过度防备型", title:"先保护自己的人", avatar:"防",
+    traits:["不敢投入","试探心重","保留退路","不易信任"],
+    reason:"你不容易放下戒备，习惯先观察、留退路，反复试探对方是否真心。防备能避免受伤，但也会把真正想靠近的人挡在外面，让关系迟迟暖不起来。",
+    scenes:["不敢全心投入的关系","靠试探维持的相处","先留退路的恋爱阶段","难以交付真心的处境"],
+    careers:["练习适度敞开心","建立信任节奏","放下过度自我保护"],
+    hidden:"你的另一面优势是「清醒与稳重」——你不冲动投入、懂得保护自己，学着一点点交付信任，这份谨慎会变成成熟而不是隔阂。",
+    egg:"彩蛋：你嘴上说不信，心里其实很想被认真对待。",
+    quote:"“防备能挡住伤害，也会挡住真心。”",
+    banner:"linear-gradient(160deg,#6a7a8a,#465563)"
+  },
+  critical:{
+    name:"敏感较真型", title:"容易翻旧账的人", avatar:"较",
+    traits:["心思敏感","容易多想","计较细节","爱翻旧账"],
+    reason:"你对细节和语气很敏感，容易反复琢磨对方哪里做得不对，小事也记在心里。敏感用在体贴上是温柔，放在计较上就会让相处变得紧绷、容易翻旧账。",
+    scenes:["揪着细节不放的关系","容易翻旧账的争执","对语气和态度过度解读的相处","心里默默扣分的阶段"],
+    careers:["练习放下细节","情绪转念训练","多记对方的好"],
+    hidden:"你的另一面优势是「细腻观察力」——你能察觉到别人忽略的情绪，把这份敏锐用在共情而不是挑错上，会是很懂人的伴侣。",
+    egg:"彩蛋：对方一句随口的话，你能在心里回放一晚上。",
+    quote:"“大事别计较，小事别往心里搁。”",
+    banner:"linear-gradient(160deg,#b88a6a,#8a5f40)"
+  },
+  rush:{
+    name:"节奏急躁型", title:"想尽快定下来的人", avatar:"急",
+    traits:["推进过快","要求回应","耐不住等","急于定型"],
+    reason:"你在感情里节奏偏急，希望关系尽快升温、尽快有明确说法，接受不了慢慢磨合。急于求成容易给对方压力，也可能因为没看清就仓促投入。",
+    scenes:["想快速确定关系的阶段","需要立刻回应的相处","接受不了慢热的恋爱","仓促推进的恋爱节奏"],
+    careers:["练习耐心等待","尊重慢热节奏","给关系留磨合空间"],
+    hidden:"你的另一面优势是「主动与热情」——你愿意推进关系、不拖泥带水，学会放慢节奏，这份主动会变成真诚而不是逼迫。",
+    egg:"彩蛋：关系一没进展，你心里就开始着急。",
+    quote:"“好的感情，经得起慢慢熬。”",
+    banner:"linear-gradient(160deg,#d98a6a,#b96040)"
+  },
+  self:{
+    name:"自我中心型", title:"习惯被照顾的人", avatar:"我",
+    traits:["以己为先","忽略对方","强调立场","少顾感受"],
+    reason:"你在相处中比较习惯顺着自己的意思来，容易优先顾及自己的感受和需求，较少留意对方同样有被照顾、被理解的需要。长期下来对方容易觉得不被看见。",
+    scenes:["习惯被照顾的关系","较少顾及对方处境的相处","强调自己立场的争执","忽略对方情绪的阶段"],
+    careers:["换位思考练习","倾听对方需要","双向付出意识"],
+    hidden:"你的另一面优势是「有主见」——你清楚自己要什么、不委屈自己，学会兼顾对方，这份主见会变成独立而不是自私。",
+    egg:"彩蛋：你没注意到的时候，对方可能已经默默委屈了很久。",
+    quote:"“好的关系，是两个人都被看见。”",
+    banner:"linear-gradient(160deg,#c2a878,#8a7040)"
+  },
+  passive:{
+    name:"被动隐忍型", title:"委屈自己的人", avatar:"忍",
+    traits:["压抑需求","一味迁就","不敢提要求","默默委屈"],
+    reason:"你习惯把自己的需求放在后面，一味迁就对方，不敢直接提要求，受了委屈也先忍着。隐忍换不来长久的平衡，积压的情绪最终容易爆发或慢慢疏远。",
+    scenes:["一味让步的关系","不敢表达需求的相处","委屈自己讨好对方的阶段","表面和平的恋爱状态"],
+    careers:["勇敢表达需求","设立个人边界","学会适时妥协而非退让"],
+    hidden:"你的另一面优势是「包容与体贴」——你习惯为他人着想、不爱争，学着说出自己的需要，这份温柔会变成平等而不是委屈。",
+    egg:"彩蛋：你嘴上说“都行”，心里其实有很明确的喜好。",
+    quote:"“会疼自己的人，才更会被人疼。”",
+    banner:"linear-gradient(160deg,#7fb3a6,#4f8a7c)"
+  }
+};
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+const $ = id => document.getElementById(id);
+
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  $(name).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function startQuiz(){ current=0; answers=new Array(QUESTIONS.length).fill(null); showView("quiz"); renderQ(false); }
+function renderQ(animate=true){
+  const q=QUESTIONS[current];
+  $("stepText").textContent=(current+1)+" / "+QUESTIONS.length;
+  $("barFill").style.width=(current/QUESTIONS.length*100)+"%";
+  $("qIndex").textContent="第 "+(current+1)+" 题";
+  $("qTitle").textContent=q.q;
+  const box=$("opts"); box.innerHTML="";
+  const letters=["A","B","C","D"];
+  q.options.forEach((op,i)=>{
+    const div=document.createElement("div");
+    div.className="opt"+(answers[current]===i?" selected":"");
+    div.innerHTML=`<div class="badge">${letters[i]}</div><div class="txt">${op.t}</div>`;
+    div.onclick=()=>selectOption(i);
+    box.appendChild(div);
+  });
+  $("btnNext").textContent=current===QUESTIONS.length-1?"查看结果":"下一题";
+  $("btnBack").style.visibility=current===0?"hidden":"visible";
+  if(animate){const card=$("qCard");card.classList.remove("enter");void card.offsetWidth;card.classList.add("enter");}
+}
+function selectOption(i){ answers[current]=i; [...$("opts").children].forEach((el,idx)=>el.classList.toggle("selected",idx===i)); }
+function nextQ(){
+  if(answers[current]===null){ $("qCard").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:300}); return; }
+  if(current<QUESTIONS.length-1){current++;renderQ();}else{finish();}
+}
+function prevQ(){ if(current>0){current--;renderQ();} }
+
+function calcScores(){
+  const scores={}; Object.keys(DIMS).forEach(k=>scores[k]=0);
+  answers.forEach((ans,qi)=>{ if(ans===null)return; scores[QUESTIONS[qi].options[ans].d]+=3; });
+  return scores;
+}
+function pickPersona(scores){ const order=Object.keys(PERSONAS);let best=order[0]; order.forEach(k=>{if(scores[k]>scores[best])best=k;}); return best; }
+function finish(){ const scores=calcScores(); renderResult(pickPersona(scores),scores); showView("result"); }
+function renderResult(key,scores){
+  const p=PERSONAS[key]; const max=Math.max(1,...Object.values(scores));
+  const bars=Object.keys(DIMS).map(k=>{const w=Math.round(scores[k]/max*100);return `<div class="bar-row"><div class="bl">${DIMS[k].label}</div><div class="bt"><i style="width:${w}%"></i></div><div class="bv">${scores[k]}</div></div>`;}).join("");
+  $("resultCard").innerHTML=`
+    <div class="result-banner" style="background:${p.banner}">
+      <div class="r-avatar">${p.avatar}</div>
+      <div class="r-kicker">你 的 关 系 盲 区</div>
+      <div class="r-name">${p.name}</div>
+      <div class="r-cat">${p.title} · 温和觉察</div>
+    </div>
+    <div class="r-quote">${p.quote}</div>
+    <div class="r-body">
+      <div class="r-block"><h3>短板画像</h3><div class="trait-list">${p.traits.map(t=>`<span>${t}</span>`).join("")}</div></div>
+      <div class="r-block"><h3>具体表现</h3><p>${p.reason}</p></div>
+      <div class="r-block"><h3>容易踩雷的场景</h3><div class="trait-list">${p.scenes.map(t=>`<span>${t}</span>`).join("")}</div></div>
+      <div class="r-block"><h3>调整方向</h3><div class="trait-list">${p.careers.map(t=>`<span>${t}</span>`).join("")}</div><p class="r-note">* 短板解读仅供自我参考，不构成专业情感咨询。</p></div>
+      <div class="r-block"><h3>另一面优势</h3><p>${p.hidden}</p></div>
+      <div class="r-block"><h3>趣味彩蛋</h3><div class="egg">${p.egg}</div></div>
+      <div class="r-block"><h3>你的七维画像</h3><div class="bars">${bars}</div></div>
+    </div>`;
+}
+function restart(){ showView("home"); }
+if(QUESTIONS.length!==40) console.warn("题目数量为 "+QUESTIONS.length+"，预期 40");
+</script>
+</body>
+</html>
